@@ -1,0 +1,72 @@
+.navegador {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background-color: #222;
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  /* Nuevo */
+  justify-content: center; /* todo centrado inicialmente */
+
+}
+
+/* Columnas izquierda, centro y derecha */
+.navegador-izq {
+  margin-right: auto; /* empuja al centro hacia el medio */
+}
+
+.navegador-centro {
+  text-align: center;  
+
+   
+}   
+
+.navegador-der {
+  margin-left: auto; /* empuja a la derecha */
+  padding-right: 2.5rem;
+
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.menu_centro {
+  list-style: none;
+  display: flex;
+  gap: 3.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.menu li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.menu li a:hover {
+  color: #00d100;
+}
+
+
+main {
+  margin-top: 70px; /* Ajusta este valor según la altura de tu barra de navegación */
+  padding: 1rem;
+}
