@@ -1,0 +1,92 @@
+.carrusel_contenedor {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 90vh;
+  border-radius: 0;
+  box-shadow: 0 0 100px rgba(0, 0, 0, 0.25);
+
+}
+
+.carrusel_pista {
+  display: flex;
+  transition: transform 0.8s ease-in-out;
+  height: 100%;
+}
+
+.carrusel_slide {
+  position: relative;
+  flex: 0 0 100%;
+  padding-bottom: 0;          /* distancia desde el borde inferior */
+}
+
+.carrusel_img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.7);
+  transition: transform 1.2s ease, filter 1s ease;
+}
+
+.carrusel_slide:hover .carrusel_img {
+  transform: scale(1.05);
+  filter: brightness(1);
+}
+
+/* Overlay de texto */
+.carrusel_overlay {
+  position: absolute;
+  top: 63%;
+  left: 7%;
+  transform: translate(-10%, -10%);
+  
+  display: inline-block;     /* solo ocupa lo necesario (el texto) */
+  background: rgba(0, 0, 0, 0.75); /* 🖤 fondo negro opaco (ajusta el 0.75 si quieres más o menos transparencia) */
+  color: #fff;
+  padding: 0 10px;
+  border-radius: 10px;       /* 🔘 bordes suaves */
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  transition: opacity 0.6s, transform 0.6s ease;
+  z-index: 2;
+}
+
+.carrusel_overlay h3 {
+  font-size: 3rem;
+}
+
+.carrusel_overlay p {
+  font-size: 1.2rem;
+}
+/* Indicadores (puntos inferiores) */
+.indicadores {
+  position: absolute;
+  bottom: 12px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.indicador {
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.indicador.activo {
+  background: #fff;
+  transform: scale(1.1);
+}
+
+.carrusel_cargando {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-size: 18px;
+}

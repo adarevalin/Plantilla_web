@@ -1,33 +1,22 @@
 import { useEffect, useState } from 'react'
-import { supabase } from '../supabaseClient'
 import ProductoItem from './ProductoItem'
+import CargarDatos from "./funciones/CargarDatos";
 
 function ListaProductos() {
-  const [productos, setProductos] = useState([])
+  const { datos, error } = CargarDatos("productos");
   const [cargando, setCargando] = useState(true)
 
   useEffect(() => {
-    const cargarProductos = async () => {
-      const { data, error } = await supabase.from('productos').select('*')
-
-      if (error) {
-        console.error('Error al obtener productos:', error)
-      } else {
-        setProductos(data)
-      }
-
-      setCargando(false)
-    }
-
-    cargarProductos()
-  }, [])
+    if (datos || error) setCargando(false)
+  }, [datos, error])
 
   if (cargando) return <p>Cargando productos...</p>
-  if (productos.length === 0) return <p>No hay productos en la base de datos.</p>
+  if (error) return <p>Error al cargar productos: {error.message}</p>
+  if (datos.length === 0) return <p>No hay productos disponibles.</p>
 
   return (
     <ul>
-      {productos.map((p) => (
+      {datos.map((p) => (
         <ProductoItem key={p.id} producto={p} />
       ))}
     </ul>

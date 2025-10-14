@@ -10,7 +10,7 @@
   background-color: #222;
   color: white;
   font-family: 'Segoe UI', sans-serif;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   /* Nuevo */
   justify-content: center; /* todo centrado inicialmente */
 
@@ -67,6 +67,6 @@
 
 
 main {
-  margin-top: 70px; /* Ajusta este valor según la altura de tu barra de navegación */
-  padding: 1rem;
+  margin-top: 3rem; /* Ajusta este valor según la altura de tu barra de navegación */
+  padding:0;
 }
